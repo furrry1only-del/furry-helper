@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Furry Helper</title>
+<meta name="claude:search" content="Furry Helper — швидкий помічник адміністратора RP-проєкту Верба Онлайн. Пошук пунктів правил за ключовими словами, сленгом і з помилками, готовий текст покарання для видачі в грі. Зимова тема зі снігом, редагована база правил. Схоже на: admin helper, база правил, шпаргалка адміна.">
+<style>
+:root{--bg:#0d1722;--bg2:#13263a;--pan:#142232;--pan2:#1a2c40;--line:#27394e;--txt:#e6eef6;--mut:#8ea3b8;--acc:#8fd0ee;--ink:#06202e;--snow:rgba(236,246,255,.92);--warn:#e9b872;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#e9f0f6;--bg2:#d6e4ef;--pan:#fff;--pan2:#f2f7fb;--line:#c9d8e5;--txt:#14212d;--mut:#586f86;--snow:rgba(255,255,255,.98);--warn:#9a5d12}}
+:root[data-theme="light"]{--bg:#e9f0f6;--bg2:#d6e4ef;--pan:#fff;--pan2:#f2f7fb;--line:#c9d8e5;--txt:#14212d;--mut:#586f86;--snow:rgba(255,255,255,.98);--warn:#9a5d12}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);font-size:16px}
+body{margin:0;min-height:100%;background:linear-gradient(180deg,var(--bg) 40%,var(--bg2));background-attachment:fixed;background-color:var(--bg);color:var(--txt);font:1rem/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.app{position:relative;z-index:1;max-width:1760px;margin:0 auto;padding:14px 16px 90px}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;min-width:170px}
+
+.brand b{display:block;font-size:1.4rem;font-weight:700;letter-spacing:.2px;line-height:1.1}
+.brand small{color:var(--mut);font-size:.75rem}
+.search{flex:1 1 380px;position:relative}
+.search input{width:100%;font:inherit;font-size:1.15rem;padding:13px 44px 13px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--pan);color:var(--txt);outline:none}
+.search input:focus{border-color:var(--acc)}
+kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--mut);font-size:.8rem;pointer-events:none}
+button{font:inherit;cursor:pointer;color:var(--txt);background:var(--pan2);border:1px solid var(--line);border-radius:9px;padding:8px 13px}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:var(--ink);border-color:var(--acc);font-weight:600}
+button.dng{color:var(--warn)}
+.hb{display:flex;gap:8px}
+.row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.row .lb{color:var(--mut);font-size:.8rem;margin-right:2px}
+.chip{padding:5px 11px;border-radius:99px;font-size:.88rem;background:transparent}
+.chip.on{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.fav{background:var(--pan);}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+@media (min-width:1000px){main{grid-template-columns:minmax(0,1fr) minmax(380px,.8fr)}aside{position:sticky;top:12px}}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.list.one{grid-template-columns:1fr}
+.gh{grid-column:1/-1;margin:10px 2px 0;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.it{display:flex;gap:11px;text-align:left;width:100%;padding:11px 13px;background:var(--pan);border-radius:11px;align-items:flex-start}
+.dn .it{padding:7px 11px}
+.it.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.num{flex:none;min-width:42px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc);background:rgba(143,208,238,.1);border-radius:7px;padding:2px 6px;font-size:.92rem}
+.it b{display:block;font-weight:600}
+.it small{display:block;color:var(--mut);font-size:.82rem;margin-top:1px}
+.empty{grid-column:1/-1;padding:30px 10px;color:var(--mut);text-align:center}
+aside{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px}
+.dh{display:flex;gap:10px;align-items:center}
+.dh h2{margin:0;font-size:1.3rem;flex:1}
+.desc{margin:10px 0}
+.note{margin:8px 0;padding:8px 11px;border-left:3px solid var(--warn);background:var(--pan2);border-radius:0 8px 8px 0;font-size:.92rem}
+label{display:block;margin:12px 0 5px;color:var(--mut);font-size:.82rem}
+input[type=text],textarea,select{width:100%;font:inherit;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);color:var(--txt)}
+textarea{resize:vertical}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.act .pri{flex:1;padding:11px}
+.ph{color:var(--mut);padding:26px 6px;text-align:center}
+.x{display:none}
+@media (max-width:999px){
+ aside{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:82vh;overflow:auto;border-radius:16px 16px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+ aside.open{display:block}.x{display:inline-block}
+ .brand{min-width:0}.hb{margin-left:auto}
+}
+dialog{width:min(560px,94vw);max-height:90vh;background:var(--pan);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:18px}
+dialog::backdrop{background:rgba(3,10,18,.6)}
+dialog h3{margin:0 0 4px}
+.two{display:grid;grid-template-columns:90px 1fr;gap:10px}
+.rg{display:flex;gap:10px;align-items:center}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:var(--ink);padding:9px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="app">
+<header>
+ <div class="brand"><div><b>Furry Helper</b><small>Admin Helper · Верба Онлайн</small></div></div>
+ <div class="search"><input id="q" type="search" placeholder="Що сталося? Напр.: вбивство на спавні, дм, флуд, 5.4" autocomplete="off" spellcheck="false" autofocus><kbd>/</kbd></div>
+ <div class="hb"><button id="bMu" title="Фонова музика">♪ Музика: викл</button><button id="bAdd">+ Пункт</button><button id="bSet">Налаштування</button></div>
+</header>
+<div class="row" id="favs"></div>
+<div class="row" id="chips"></div>
+<main><section class="list" id="list"></section><aside id="det"></aside></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+<script>
+const SEC=[["1","Загальні положення",`
+1.1|Про проєкт|Верба Онлайн — україномовний РП проєкт. Правила обов'язкові для всіх з першого входу на будь-який ресурс проєкту.||загальні положення обов'язкові|
+1.2|Рівність гравців|Правила однакові для новачків і досвідчених, донатерів і звичайних учасників. Винятків за статусом немає.||донат статус виняток привілеї|
+1.3|Актуальність правил|Актуальна версія — на офіційних ресурсах. Керівництво може змінювати правила без попередження.||зміни правил оновлення|
+1.4|Роль адміністрації|Адміністрація не втручається в RP, не дає ігрових переваг і не запитує дані акаунтів. Якщо хтось так робить від її імені — повідомити.||дані акаунт пароль фішинг шахрай|Зв'язок з адміністрацією: Discord, репорт у грі, технічна підтримка.
+1.5|Нестандартні покарання|У виняткових ситуаціях головна адміністрація може відступити від шкали покарань, обов'язково пояснивши рішення.||відступ шкала виняток|
+1.6|Ситуація без пункту|Якщо дія очевидно суперечить чесній грі — покарання на розсуд керівництва. Такі випадки надалі фіксуються в регламенті.||немає пункту розсуд прогалина|
+1.7|Канали звернень|Скарги, апеляції та офіційні звернення — лише через визначені канали. Поза ними адміністрація не реагує.||скарга апеляція канал|
+1.8|Відповідальність за акаунт|Адміністрація не відповідає за збереження акаунтів, ігрового майна й особистих даних у разі втрати з будь-якої причини.||втрата акаунта майно відновлення|
+1.9|Нерухомість і активність|Нерухомість (будинки, квартири, бізнеси) — ключ економіки. За тривалої відсутності власника система може анулювати право власності й повернути майно державі. Алгоритми оцінки активності не розголошуються.||будинок квартира бізнес слет анулювання нерухомість відсутність|
+`],["2","Акаунт та нікнейм",`
+2.1|Формат нікнейму|Ім'я_Прізвище латиницею; реально існуючі ім'я та прізвище, не вигадані слова, прізвиська чи абревіатури.||нік nick нікнейм ім'я прізвище латиниця rp нік|Так: Andriy_Bondar, Sofia_Lytvyn. Не так: Ghost_Kill, Maloy_Tawer, SASHA_TOP. Немає ідей — генератор RP-нікнеймів.
+2.2|Заборонений нікнейм|Не можна: великі літери довільно, мат чи натяки на нього, образи, реклама, схожість з ніком команди проєкту.|Попередження + змінити нік / Постійне блокування|нік капс мат реклама образливий нікнейм|Тяжкість залежить від випадку: капслок і реклама караються по-різному.
+2.3|Спотворення чужих ніків|Створення акаунта чи зміна ніку на такий, що перекручує нікнейми гравців, адмінів або команди.|Бан 7 днів / Постійне блокування|схожий нік клон фейк нік|
+2.4|Передача акаунта|Акаунт належить лише тому, хто його створив. Передача, продаж, спільне використання заборонені.|Постійне блокування облікового запису|продаж акаунта передача акаунта спільний акаунт|
+2.5|Видавання себе за адміна|Заборонено видавати себе за адміністратора або представника команди проєкту.|Бан 7 днів|фейк адмін самозванець видає себе|
+2.6|Торгівля за реальні гроші|Купівля/продаж ігрових цінностей за реальні гроші: акаунти, валюта, майно, будь-що з ігровою вартістю (факт передачі здійснено).|Постійне блокування облікового запису|рмт rmt продаж за гроші гривні донат валюта торгівля|
+2.6.1|Спроба торгівлі за реал|Спроба торгівлі, прямі чи завуальовані пропозиції купити/продати, жарти на цю тему в ігрових чатах.|Бан 15 днів|рмт rmt пропозиція продам куплю жарт торгівля реал|
+2.7|Обмін між серверами|Заборонено обмінювати ігрові цінності між різними серверами проєкту.|Постійне блокування облікового запису на всіх серверах|сервери обмін між серверами|
+2.8|Сторонні акції|Заборонено брати участь в акціях чи конкурсах сторонніх ресурсів, пов'язаних з торгівлею ігровими цінностями.|Постійне блокування облікового запису|акція конкурс сторонні ресурси|
+`],["3","Загальні правила поведінки",`
+3.1|Читі й стороннє ПЗ|Чити на швидкість, автоприцілювання, підвищена видимість тощо.|Бан 30 днів / Постійне блокування|чит чити cheat аім aim wh вх спідхак софт стороннє пз програма|
+3.2|Баги мода|Навмисне використання багів мода у власних інтересах.|Jail 60 хв / Бан 7–15 днів|баг баги багоюз bug абуз|Знайшов баг — одразу в репорт/Discord. Своєчасне повідомлення пом'якшує.
+3.3|Баги заради цінностей|Використання багів для отримання ігрових цінностей.|Постійне блокування акаунта|баг багоюз гроші майно дюп дуп|
+3.4|Обхід ігрових систем|Обхід офіційних систем у непередбачений розробниками спосіб.|Бан 14–30 днів / Постійне блокування|обхід передача грошей продаж за нереальну ціну переказ обмін|Напр. передача коштів через продаж предмета за нереальну ціну замість банківського переказу чи меню обміну.
+3.5|Підстава гравців|Навмисна підстава гравців, лідерів, адмінів: неправдива інформація, провокації, маніпуляції.|Бан 14 днів|підстава підставити обман провокація маніпуляція|
+3.6|Вимагання|Вимагання коштів/майна/послуг під тиском: погрози, шантаж, штучні обмеження.|Бан 14 днів / Постійне блокування|вимагання шантаж погрози тиск рекет|Напр. «Переведи кошти, або подам скаргу». Виняток — офіційні внески й штрафи за RP-механіками.
+3.7|Розпалювання ворожнечі|Расизм, нацистська символіка, релігійні провокації, заклики до насильства, заборонені ідеології.|Мут 180 хв / Бан 7–30 днів|расизм нацизм свастика ворожнеча релігія насильство ідеологія|
+3.8|Співпраця з порушниками|Співпраця з гравцями з чорного списку або підтвердженими порушниками.|Покарання як у порушника|чорний список чс співпраця порушник|
+3.9|Витік внутрішньої інформації|Поширення внутрішньої інформації проєкту: адмін-матеріали, закриті чати, системні дані.|Постійне блокування акаунта|витік злив скріни закриті чати інформація|
+3.10|Дестабілізація економіки|Масова роздача коштів/майна, маніпуляції цінами.|Бан 14–30 днів / Постійне блокування|економіка роздача ціни інфляція|
+3.11|Зловживання повноваженнями|Зловживання лідерськими, фракційними, сімейними чи адмінськими повноваженнями на шкоду гравцям чи проєкту.|Бан 30 днів / Постійне блокування акаунта|лідер зловживання злив складу крадіжка бюджету масове звільнення ранги|Сюди: навмисний злив складу фракції/сім'ї, крадіжка матеріалів/патронів/бюджету в особливо великих розмірах, безпідставне масове звільнення чи зміна рангів.
+3.12|Обман адміністрації|Неправдиві пояснення, підроблені докази, приховування обставин.|Бан 7–30 днів / Постійне блокування|обман брехня фейк докази підробка монтаж|
+3.13|Перешкоджання адміну|Перешкоджання роботі адміністрації під час виконання обов'язків.|Kick / Jail 10 хв|заважати адмін перешкода|
+3.14|Ухилення від покарання|Зміна ніку, переказ майна на інші акаунти тощо.|Додатковий бан 14–30 днів + основне покарання|обхід бану зміна ніка твінк мульти акаунт|
+3.15|Прогалини в правилах|Зловживання прогалинами або дії всупереч духу правил.|На розсуд керівництва|прогалина дух правил|Очевидне порушення без прямого пункту — на розсуд адміністрації з фіксацією.
+3.16|Продаж посад|Передача коштів/майна за посаду, підвищення чи призначення у фракції/адмінці.|Постійне блокування всіх причетних акаунтів|посада продаж підвищення купівля поста ранг лідерка|
+3.17|AFK на проході|AFK на дорозі, у спавні чи проходах, якщо заважає іншим.|Kick|афк afk дорога спавн прохід|
+3.18|Збивання анімації|Збивання анімації: стрільби, маски, аптечки, ремкомплекту тощо.|Jail 60 хв|анімація збив аніму маска аптечка ремка|
+3.19|Блат з адміністрацією|Змова з адміном заради цінностей, майна, зміни статистики чи переваги в RP (зокрема безпідставний ТП гравця до бізнесів, робіт). Гравець, що прийняв майно/привілеї від адміна поза офіційними МП, відповідає нарівні з ним.|Бан 15–30 днів / Перманентне блокування / Обнулення майна / Чорний список проєкту|блат змова адмін видав майно тп мп|Якщо випадково отримав ресурси від адміна — не витрачати й протягом 12 годин повідомити Головну Адміністрацію або написати в технічний розділ.
+`],["4","Спілкування та чати",`
+4.1|Образи гравців (OOC)|Образи, приниження, цькування (булінг) гравців поза RP.|Mute 30–120 хв|образа ооc ooc булінг цькування приниження оскарблення|Виняток: рольові ситуації, де це частина відігравання й не є реальною образою.
+4.2|Мат у неігрових чатах|Надмірний мат у неігрових чатах (VIP, чати робіт, OOC).|Mute 10 хв|мат лайка нецензурна лексика ооc ooc|В IC-чаті лайка допустима лише як відіграш персонажа, без зловживання й адресних образ гравця.
+4.3|Образа рідних|Категорично заборонено ображати батьків, рідних, близьких іншого гравця у будь-якому контексті.|Бан 7–14 днів|образа рідних мама батьки родичі близькі|
+4.4|Згадка рідних у жарті|Згадка батьків, рідних, близьких у жартівливому чи образливому контексті: недоречні питання, натяки, фрази-кліше.|Mute 120 хв|рідні мама батьки жарт натяк кліше|
+4.5|Дискримінація|Будь-які прояви дискримінації, расизму, нацизму, сексизму.|Mute 120 хв|дискримінація расизм нацизм сексизм|
+4.6|Приниження через анімації й RP-команди|Анімації та /me /do /todo для сексуального чи морального приниження гравця.|Jail 60–120 хв / Mute 60 хв|приниження анімація me do todo сексуальне|
+4.7|Образи й тиск на адміна|Образи чи дискредитація адмінів, погрози скаргою чи зняттям заради тиску.|Mute 60–120 хв|образа адміна тиск погрози скаргою зняття|Вважає дії неправомірними — нехай подає офіційну скаргу.
+4.8|Флуд|Однакові чи беззмістовні повідомлення, багато символів підряд, той самий текст більше двох разів.|Mute 10 хв|флуд flood спам повтор повідомлень|
+4.9|Капслок|Текст повністю великими літерами. Виняток — загальноприйняті абревіатури.|Mute 10 хв|капс caps капслок великі літери|
+4.10|Музика й змінювачі голосу|Музика, пісні, програми зміни голосу у голосовому чаті без згоди учасників RP-ситуації.|Mute 15 хв|музика голос войс войс чат змінювач голосу пісня|
+4.11|Реклама|Реклама сторонніх ресурсів у будь-якому чаті: сервери, сайти, соцмережі, канали.|Mute 60 хв / Бан 7–30 днів|реклама піар сервер дискорд канал ссилка посилання|
+4.12|Міжнаціональна ворожнеча|Розпалювання міжнаціональної чи релігійної ворожнечі, нацизм, расизм, політичні провокації.|Mute 60 хв|нацизм расизм ворожнеча політика провокація релігія|Обговорення подій, пов'язаних з російською агресією проти України, під пункт не підпадає.
+4.13|Критика рішень адміністрації|Обговорення чи публічна критика рішень адміністрації в чатах. Для цього є розділ скарг та апеляцій.|Mute 30 хв|критика обговорення рішень адміністрації адмін скарга|
+4.14|Погрози в реальному житті|Погрози гравцям чи адміністрації в реальному житті — у будь-якому чаті.|Mute 60–120 хв / Бан 3–7 днів|погроза реал життя вбити знайти|
+4.15|Видавання себе за адміна|Видавати себе за адміністратора чи члена команди проєкту в будь-якому чаті.|Mute 120 хв|фейк адмін самозванець|
+4.16|Зловживання /me /do /try|Команди для дій та описів персонажа. Використання не за призначенням, глузливо чи провокаційно заборонене.|Mute 5–20 хв|me do try рп команди глузування|
+4.17|MG (Metagaming)|Використання OOC-інформації в IC: слова з реального життя чи ігровий сленг.|Mute 20 хв|мг mg метагейм метагеймінг ооc ooc ic адмін пінг дискорд залагало крашнуло тп сюди|Приклад: «адмін», «пінг», «Discord», «залагало», «крашнуло», «тп сюди». Для неігрових тем — НонРП (OOC) чат.
+4.18|Голосові /me і /do|/me і /do можна голосом, якщо чіткі й зрозумілі. Якщо хтось з учасників не чує голосовий чат — дія дублюється в текст.||голос me do війс войс дублювання||
+4.19|Торгівля у фракційних чатах|Фракційні та робочі чати — лише для внутрішнього спілкування. Купівля, продаж, обмін майном там заборонені.|Mute 10 хв|торгівля продаж чат фракції робочий чат|
+4.20|VIP та робочі чати|VIP-чат і чати початкових та основних робіт — OOC-простір, вимоги IC-спілкування не діють.||vip віп ооc ooc чат||
+4.21|Образи проєкту|Публічні образи проєкту, неправдива інформація, токсична чи неконструктивна критика розробників і адміністрації.|Mute 60–120 хв / Бан 3–30 днів|образа проєкту токсичність критика розробників фейк неправда|
+`],["5","Role Play поведінка",`
+5.1|Ухилення від RP|Навмисне уникання рольових ситуацій, ігнорування взаємодії чи вихід з RP без причини.|Jail 30 хв|ухилення від рп ігнор уникає рп|
+5.2|Вихід під час RP|Вихід з гри під час активної ситуації: погоня, бій, викрадення, арешт тощо.|Jail 60 хв|лив ливнув вихід з гри вийшов quit арешт погоня|
+5.3|AFK для ухилення|Навмисний AFK, щоб уникнути смерті, арешту, викрадення чи іншої RP-ситуації.|Jail 30 хв|афк afk ухилення арешт смерть|
+5.4|DM (Death Match)|Завдання шкоди чи вбивство персонажа без обґрунтованої IC-причини.|Jail 30 хв|дм dm дезматч deathmatch вбивство убийство без причини вбив бив|
+5.5|Mass DM|Завдання шкоди чи вбивство трьох і більше гравців без IC-причини.|Jail 120 хв|масс дм mass dm масовий дм масове вбивство 3 гравців|
+5.6|DM в зеленій зоні (GZ)|Шкода чи вбивство в місцях скупчення гравців.|Jail 120 хв|гз gz дм зелена зона green zone дм в гз вбивство база робота лікарня|До GZ: бази організацій і територія біля них, роботи, розваги, торгівля, медзаклади та інші місця масового перебування.
+5.7|TK (Team Kill)|Шкода чи вбивство члена власної фракції або команди.|Jail 20 хв|тк tk тімкіл свого вбив своїх вбивство члена фракції|
+5.8|Mass TK|Шкода чи вбивство трьох і більше членів своєї фракції/команди.|Jail 60 хв|масс тк mass tk масовий тк масове вбивство своїх|
+5.9|RK (Revenge Kill)|Повернення на місце власної загибелі протягом 15 хв заради помсти гравцю, який щойно вбив.|Jail 20 хв|рк rk помста реванш повернувся на місце смерті|
+5.10|RPK (Repeat Kill)|Навмисне повторне вбивство того самого гравця за короткий час.|Jail 30 хв|рпк rpk повторне вбивство вбив знову двічі|
+5.11|SK (Spawn Kill)|Шкода чи вбивство гравця на місці його відродження.|Jail 30 хв|ск sk спавнкіл спавн респ респавн вбивство на спавні вбив на респі|
+5.12|Mass SK|Шкода чи вбивство трьох і більше гравців на місці відродження.|Jail 120 хв|масс ск mass sk масовий ск масове вбивство на спавні|
+5.13|PG (Powergaming)|Відігравання персонажа як супергероя, ігнор самозбереження, фізично неможливі дії.|Jail 20 хв|пг pg павергейм суперсила неможливі дії супергерой|
+5.14|NonRP|Дії проти логіки реального світу, що руйнують RP-атмосферу чи не мають обґрунтування від персонажа.|Jail 20 хв|нонрп nonrp нон рп нерп дрифт nonrp drive|
+5.15|Втручання в чужий RP|Втручання в ситуацію, до якої персонаж непричетний: бігати навколо, провокувати, заважати.|Jail 10 хв|втручання заважає чужий рп бігає навколо|
+5.16|Примус до RP|Примушування до RP, утримання проти волі, RP як інструмент цькування чи залякування без ігрового контексту.|Jail 30 хв|примус утримання проти волі цькування залякування|
+5.17|Провокація на порушення|Провокація гравця на порушення заради скарги на нього.|Подвійне покарання за відповідним пунктом|провокація підстава скарга спровокував|
+5.18|DB (Drive By)|Шкода чи вбивство з транспорту під час руху.|Jail 30 хв|дб db драйвбай вбивство з машини з авто в машині транспорт стрільба з авто|
+5.19|Mass DB|Шкода чи вбивство трьох і більше гравців з транспорту.|Jail 60 хв|масс дб mass db масовий дб масове вбивство з машини|
+5.20|Таран|Умисне зіткнення з авто гравця, перекидання, агресивне підрізання з контактом.|Jail 30 хв|таран тарани зіткнення машина збив авто підрізав|Виняток: таран допустимий за обґрунтованої IC-причини в межах активної RP-ситуації.
+5.21|Свавілля правоохоронців|Затримання, обшуки, штрафи без IC-причини та належного рольового відігравання.|Jail 60 хв / Warn|поліція копи затримання обшук штраф свавілля|
+5.22|Затримання за фракцію чи колір|Використання фракції гравця чи кольору мітки як підстави для затримання чи інших дій.|Jail 30 хв|фракція колір мітки затримання нік колір|
+5.23|Затримання без зірок|Затримання гравця без зірок розшуку.|Jail 30 хв|зірки розшуку затримання без зірок поліція|Виняток: є фото/відеодокази конкретного правопорушення в правоохоронця.
+5.24|Втеча від погоні|Ухилення від погоні: схованка в закритих інтер'єрах чи пересування по водоймах.|Jail 60 хв|погоня втеча інтер'єр водойма вода ховається|
+5.25|Проникнення на ВЧ|Військова частина — критична інфраструктура. Проникнення цивільних чи неофіційних організацій заради розваг, ДМу, безладу чи виклику реакції ЗСУ (байт) заборонене. Присутність — лише за узгодженим RP-сценарієм.|Jail 90 хв|вч військова частина зсу байт армія проникнення дм на вч|
+`],["7","Взаємодія з адміністрацією",`
+7.1|Що таке репорт|Офіційний канал гравець — адміністрація в грі: порушення правил, технічні проблеми, запит допомоги.||репорт report||
+7.2|Вимоги до репорту|Чітко: суть, ID чи нік порушника, за можливості — місце. Порожні чи «?» — не підстава для дій, адмін може запросити уточнення.||репорт порожній уточнення||
+7.3|Репорт не за призначенням|Оффтоп, жарти, флуд, спілкування в репорті.|Мут репорту 20–60 хв|репорт флуд оффтоп жарти мут репорту|
+7.4|Прохання зняти покарання|Не можна просити адміна зняти чи пом'якшити покарання в репорті чи в грі.||зняти покарання розбан розмут прохання пом'якшити|Вважає покарання несправедливим — апеляція через Discord протягом 72 годин з моменту отримання.
+7.5|Неправдива інформація|Неправдива інформація, підроблені докази, приховування обставин під час розгляду.|Бан 7–30 днів / Постійне блокування|обман докази підробка брехня|
+7.6|Додаткові контакти|Адмін може запросити Telegram для уточнень. Гравець може відмовитись, але це вплине на повноту розгляду.||телеграм telegram контакти||
+7.7|Куди подавати скарги|Скарги та апеляції — лише через офіційний розділ Discord. ПП, гра й сторонні платформи не розглядаються.||скарга апеляція дискорд discord||
+7.8|Термін покарання|Адміністрація видає покарання протягом 72 годин з фіксації порушення чи подання скарги. Пізніші звернення можуть не розглядатись.||72 години термін давність||
+7.9|Докази за вимогою|Докази надаються на вимогу гравця лише в межах скарги на офіційному Discord. Не в ПП, не в чатах і не на сторонніх ресурсах.||докази доказ відео фото логи детект||Лише відео/фото з гри. Логи, детект-панелі й анонімні докази від гравців не надаються.
+7.10|Оскарження рішень|Рішення оскаржується лише офіційною апеляцією. Публічне обговорення, критика, тиск на адмінів тягнуть окреме покарання.||апеляція оскарження критика тиск||
+`],["8","Захист новачків",`
+8.1|Хто новачок|Новачок — гравець, який не досяг 6 рівня персонажа.||новачок 6 рівень лвл lvl||
+8.2|Пільговий режим|Лише для ненавмисних порушень через незнання правил: NonRP Drive, MG, інші легкі порушення RP (PG, дрібний NonRP) — вперше й без наміру отримати перевагу.||новачок пільга незнання нонрп мг пг||
+8.3|Процедура для новачка|Замість Jail/Warn/Ban: 1) ПП із коротким поясненням пункту або ТП до гравця для усної бесіди; 2) за потреби — тимчасово заморозити гравця.||новачок попередження пм пп бесіда заморозка заморозити|Мета — навчання, не покарання. Тон доброзичливий, поясни, як діяти правильно.
+8.4|Коли пільги немає|Не діє при: читах чи стороннім ПЗ, Mass DM/TK/SK та інших масових, образі рідних, дискримінації, погрозах, грошових махінаціях/багоюзі, шахрайстві чи обмані гравців.||новачок без пільг чити масові образа рідних шахрайство багоюз|
+8.5|Перевірка рівня|Перед покаранням адмін зобов'язаний перевірити ігровий рівень гравця через відповідний функціонал.||перевірка рівня новачок лвл lvl||
+`]];
+const SN={1:"Загальні",2:"Акаунт і нік",3:"Поведінка",4:"Чати",5:"Role Play",7:"Адміністрація",8:"Новачки"};
+const DEF={acc:"#8fd0ee",fs:100,snow:true,music:true,vol:.5,dens:"n",theme:"auto",tpl:"{id} | п. {num} {name} | {pun}"};
+const DFAV=["5.4","5.5","5.6","5.7","5.9","5.11","5.18","4.17","5.13","4.8"];
+const $=id=>document.getElementById(id);
+const ld=(k,d)=>{try{const v=localStorage.getItem("fh."+k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem("fh."+k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let rules=ld("rules",null),set=Object.assign({},DEF,ld("set",{})),fav=ld("fav",DFAV),sel=null,sec="",lastId="",shown=[],cur=0;
+if(!rules){rules=[];for(const[k,n,t]of SEC)for(const l of t.trim().split("\n")){const a=l.split("|");rules.push({sec:k,num:a[0],name:a[1],desc:a[2]||"",pun:a[3]||"",kw:a[4]||"",note:a[5]||""})}}
+const norm=s=>s.toLowerCase().replace(/ґ/g,"г").replace(/[ёєэ]/g,"е").replace(/[іїы]/g,"и").replace(/['’ʼ`ъь]/g,"").replace(/[^a-zа-я0-9.]+/g," ").replace(/\.+(?=\s|$)/g," ").trim();
+function idx(){for(const r of rules){r._n=norm(r.name);r._t=[...new Set(norm([r.num,r.name,r.desc,r.kw,r.note].join(" ")).split(" ").filter(Boolean))]}}
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const EN="qwertyuiop[]asdfghjkl;'zxcvbnm,.",UA="йцукенгшщзхїфівапролджєячсмитьбю";
+function find(q,strict){const qt=norm(q).split(" ").filter(Boolean);if(!qt.length)return null;const res=[];
+for(const r of rules){let sc=0,miss=0;for(const t of qt){let b=0;
+ if(/^\d/.test(t)){if(r.num===t)b=10;else if(r.num.startsWith(t))b=2}
+ else{for(const w of r._t){let s=0;if(w===t)s=3;else if(t.length>1&&w.startsWith(t))s=2;else if(t.length>2&&w.includes(t))s=1.5;else if(t.length>3&&(lev(w,t)<=(t.length>6?2:1)||(t.length>4&&lev(w.slice(0,t.length),t)<=1)))s=1;if(s>b)b=s}
+ if(b&&r._n.includes(t))b+=1.5}
+ if(!b)miss++;sc+=b}
+ if(strict?!miss:miss<qt.length)res.push([sc-miss*.5,r])}
+return res.sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+function search(q){let r=find(q,true);if(r&&r.length)return r;
+ if(/[a-z]/i.test(q)){const c=q.toLowerCase().split("").map(ch=>{const i=EN.indexOf(ch);return i<0?ch:UA[i]}).join("");const r2=find(c,true);if(r2&&r2.length)return r2}
+ return find(q,false)||[]}
+function render(){const q=$("q").value.trim();const L=$("list");let h="";
+ if(q){shown=search(q).filter(r=>!sec||r.sec===sec).slice(0,40);if(!shown.length)h='<div class="empty">Нічого не знайшов. Спробуй інше слово, скорочення (дм, ск, тк) або номер пункту. Можна додати своє ключове слово через «Редагувати».</div>';
+  else shown.forEach((r,i)=>h+=item(r,i===cur))}
+ else{shown=rules.filter(r=>!sec||r.sec===sec);let last="";shown.forEach(r=>{if(r.sec!==last){last=r.sec;h+='<div class="gh">'+esc(secTitle(r.sec))+"</div>"}h+=item(r,false)})}
+ L.innerHTML=h;L.className="list"+(q?" one":"");
+ $("chips").innerHTML='<span class="lb">Розділ:</span><button class="chip'+(sec?"":" on")+'" data-s="">Усі</button>'+SEC.map(s=>'<button class="chip'+(sec===s[0]?" on":"")+'" data-s="'+s[0]+'">'+esc(SN[s[0]]||s[1])+"</button>").join("");
+ const fr=fav.map(n=>rules.find(r=>r.num===n)).filter(Boolean);
+ $("favs").innerHTML=fr.length?'<span class="lb">Швидко:</span>'+fr.map(r=>'<button class="chip fav" data-n="'+esc(r.num)+'">'+esc(r.name)+"</button>").join(""):""}
+function secTitle(k){const s=SEC.find(x=>x[0]===k);return k+". "+(s?s[1]:"Інше")}
+function item(r,hot){return'<button class="it'+(sel===r.num?" sel":"")+(hot?" sel":"")+'" data-n="'+esc(r.num)+'"><span class="num">'+esc(r.num)+'</span><span><b>'+esc(r.name)+"</b><small>"+esc(r.pun||"інформаційний пункт")+"</small></span></button>"}
+function tpl(r,pun,id){let o=set.tpl.replace("{id}",id||"").replace("{num}",r.num).replace("{name}",r.name).replace("{pun}",pun||"");return o.replace(/^[\s|]+/,"").replace(/\s*\|\s*$/,"").replace(/\s{2,}/g," ")}
+function detail(n){const r=rules.find(x=>x.num===n);const A=$("det");if(!r){A.innerHTML='<div class="ph">Почни вводити порушення вгорі — тут з\'явиться пункт і готовий текст для видачі.</div>';return}
+ sel=n;const opts=r.pun?r.pun.split(" / "):[];
+ A.innerHTML='<div class="dh"><span class="num">'+esc(r.num)+"</span><h2>"+esc(r.name)+'</h2><button id="bFav" title="В швидкі кнопки">'+(fav.includes(n)?"★":"☆")+'</button><button class="x" id="bX">Закрити</button></div><p class="desc">'+esc(r.desc)+"</p>"+(r.note?'<div class="note">'+esc(r.note)+"</div>":"")+
+ (r.pun?'<label>Покарання (обери або впиши своє)</label><div class="opts">'+opts.map(o=>'<button class="chip" data-o="'+esc(o)+'">'+esc(o)+"</button>").join("")+'</div><input type="text" id="pIn" style="margin-top:8px" value="'+esc(opts[0])+'"><label>ID або нік порушника</label><input type="text" id="iIn" value="'+esc(lastId)+'" placeholder="необов\'язково" autocomplete="off"><label>Готовий текст для видачі</label><textarea id="out" rows="2"></textarea><div class="act"><button class="pri" id="cp">Скопіювати</button></div>':'<p class="ph" style="padding:10px 0;text-align:left">Інформаційний пункт — покарання не передбачено.</p>')+
+ '<div class="act"><button id="bEd">Редагувати пункт</button></div>';
+ const up=()=>{if($("out"))$("out").value=tpl(r,$("pIn").value,$("iIn").value)};if(r.pun){up();$("pIn").oninput=up;$("iIn").oninput=()=>{lastId=$("iIn").value;up()};$("iIn").onkeydown=e=>{if(e.key==="Enter")copy()};
+  A.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{$("pIn").value=b.dataset.o;up()});$("cp").onclick=copy}
+ $("bFav").onclick=()=>{fav=fav.includes(n)?fav.filter(x=>x!==n):[...fav,n];sv("fav",fav);detail(n);render()};
+ $("bEd").onclick=()=>edit(r);if($("bX"))$("bX").onclick=()=>A.classList.remove("open");
+ A.classList.add("open");render()}
+function copy(){const t=$("out").value;const done=()=>toast("Скопійовано");if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,fb);else fb();function fb(){$("out").select();try{document.execCommand("copy");done()}catch(e){toast("Виділи й скопіюй вручну")}}}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1400)}
+function edit(r){const isNew=!r;r=r||{sec:"5",num:"",name:"",desc:"",pun:"",kw:"",note:""};const d=$("dlg");
+ d.innerHTML='<h3>'+(isNew?"Новий пункт":"Редагування "+esc(r.num))+'</h3><div class="two"><div><label>Номер</label><input type="text" id="eN" value="'+esc(r.num)+'"></div><div><label>Назва (коротко)</label><input type="text" id="eT" value="'+esc(r.name)+'"></div></div><label>Розділ</label><select id="eS">'+SEC.map(s=>'<option value="'+s[0]+'"'+(s[0]===r.sec?" selected":"")+">"+esc(secTitle(s[0]))+"</option>").join("")+'</select><label>Текст правила</label><textarea id="eD" rows="3">'+esc(r.desc)+'</textarea><label>Покарання (кілька варіантів через « / »)</label><input type="text" id="eP" value="'+esc(r.pun)+'"><label>Ключові слова, сленг, скорочення — через пробіл</label><textarea id="eK" rows="2">'+esc(r.kw)+'</textarea><label>Примітка</label><textarea id="eO" rows="2">'+esc(r.note)+'</textarea><div class="act"><button class="pri" id="eSv">Зберегти</button><button id="eC">Скасувати</button>'+(isNew?"":'<button class="dng" id="eDl">Видалити</button>')+"</div>";
+ d.showModal();$("eC").onclick=()=>d.close();
+ $("eSv").onclick=()=>{const o={sec:$("eS").value,num:$("eN").value.trim(),name:$("eT").value.trim(),desc:$("eD").value.trim(),pun:$("eP").value.trim(),kw:$("eK").value.trim(),note:$("eO").value.trim()};if(!o.num||!o.name){toast("Потрібні номер і назва");return}
+  if(isNew){rules.push(o)}else Object.assign(r,o);rules.sort((a,b)=>a.sec===b.sec?a.num.localeCompare(b.num,"uk",{numeric:true}):a.sec-b.sec);save();d.close();detail(o.num)};
+ if($("eDl"))$("eDl").onclick=function(){if(this.dataset.s){rules=rules.filter(x=>x!==r);fav=fav.filter(x=>x!==r.num);sv("fav",fav);save();d.close();sel=null;detail(null)}else{this.dataset.s=1;this.textContent="Точно видалити?"}}}
+function save(){sv("rules",rules.map(({sec,num,name,desc,pun,kw,note})=>({sec,num,name,desc,pun,kw,note})));idx();render()}
+function settings(){const d=$("dlg");d.innerHTML='<h3>Налаштування</h3><label>Тема</label><select id="sT"><option value="auto">Як у системі</option><option value="dark">Зимова ніч</option><option value="light">Світла</option></select><label>Акцентний колір</label><div class="rg"><input type="color" id="sA" value="'+set.acc+'"><button id="sAr">Скинути</button></div><label>Розмір тексту: <span id="sFv">'+set.fs+'</span>%</label><input type="range" id="sF" min="85" max="135" value="'+set.fs+'" style="width:100%"><label>Щільність списку</label><select id="sD"><option value="n">Звичайна</option><option value="dn">Компактна</option></select><label><input type="checkbox" id="sS"'+(set.snow?" checked":"")+'> Сніг на екрані</label><label>Гучність музики: <span id="sVv">'+Math.round(set.vol*100)+'</span>%</label><input type="range" id="sV" min="0" max="100" value="'+Math.round(set.vol*100)+'" style="width:100%"><label>Шаблон видачі. Можна: {id} {num} {name} {pun}</label><input type="text" id="sP" value="'+esc(set.tpl)+'"><label>Резервна копія всіх правил (JSON). Скопіюй щоб зберегти, встав щоб відновити</label><textarea id="sJ" rows="3">'+esc(JSON.stringify(rules.map(({sec,num,name,desc,pun,kw,note})=>({sec,num,name,desc,pun,kw,note}))))+'</textarea><div class="act"><button id="sI">Відновити з тексту</button><button id="sR" class="dng">Скинути правила до початкових</button><button class="pri" id="sC">Готово</button></div>';
+ $("sT").value=set.theme;$("sD").value=set.dens;d.showModal();
+ const ch=()=>{set.theme=$("sT").value;set.acc=$("sA").value;set.fs=+$("sF").value;set.dens=$("sD").value;set.snow=$("sS").checked;set.vol=$("sV").value/100;$("sVv").textContent=$("sV").value;MU.vol(set.vol);set.tpl=$("sP").value||DEF.tpl;$("sFv").textContent=set.fs;sv("set",set);apply();if(sel)detail(sel)};
+ d.querySelectorAll("#sT,#sA,#sF,#sD,#sS,#sP,#sV").forEach(e=>e.oninput=ch);$("sAr").onclick=()=>{$("sA").value=DEF.acc;ch()};
+ $("sI").onclick=()=>{try{const a=JSON.parse($("sJ").value);if(!Array.isArray(a)||!a.every(x=>x.num&&x.name))throw 0;rules=a;save();toast("Відновлено")}catch(e){toast("Некоректний JSON")}};
+ $("sR").onclick=function(){if(this.dataset.s){try{localStorage.removeItem("fh.rules")}catch(e){}location.reload()}else{this.dataset.s=1;this.textContent="Точно скинути?"}};
+ $("sC").onclick=()=>d.close()}
+function apply(){const R=document.documentElement;R.style.fontSize=16*set.fs/100+"px";R.style.setProperty("--acc",set.acc);const c=set.acc.replace("#",""),l=(.299*parseInt(c.slice(0,2),16)+.587*parseInt(c.slice(2,4),16)+.114*parseInt(c.slice(4,6),16));R.style.setProperty("--ink",l>140?"#06202e":"#ffffff");
+ if(set.theme==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",set.theme);$("list").parentElement.classList.toggle("dn",set.dens==="dn");snowOn(set.snow)}
+$("q").addEventListener("input",()=>{cur=0;render();if(shown[0])detail(shown[0].num)});
+$("q").addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!shown.length)return;cur=(cur+(e.key==="ArrowDown"?1:-1)+shown.length)%shown.length;render();detail(shown[cur].num)}else if(e.key==="Enter"&&shown[cur]){detail(shown[cur].num);const i=$("iIn");if(i)i.focus()}else if(e.key==="Escape"){$("q").value="";cur=0;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("q").focus();$("q").select()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b&&!b.closest("dialog")){detail(b.dataset.n);return}const c=e.target.closest("[data-s]");if(c&&!c.closest("dialog")){sec=c.dataset.s;render()}});
+$("bAdd").onclick=()=>edit(null);$("bSet").onclick=settings;
+let snowOn;
+(function(){const c=$("snow"),x=c.getContext("2d");let W,H,fl=[],hm=[],cap=[],S=2,on=false,run=false;const MAX=46;
+ const mk=r=>{const z=Math.random();return{x:Math.random()*W,y:r?Math.random()*H:-8,r:.7+z*z*2.4,v:.5+z*1.1,d:Math.random()*6.28,a:.45+z*.5}};
+ function rs(){const dpr=Math.min(devicePixelRatio||1,2),old=hm;W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.ceil(W/S)+4;hm=new Array(n).fill(0);for(let i=0;i<Math.min(n,old.length);i++)hm[i]=old[i];
+  cap=hm.map((_,i)=>MAX*(.6+.22*Math.sin(i*S/170+1)+.14*Math.sin(i*S/53+2)));
+  fl=[];for(let i=0,k=Math.min(220,Math.floor(W/7));i<k;i++)fl.push(mk(true))}
+ function tick(){if(!on){run=false;x.clearRect(0,0,W,H);return}
+  x.clearRect(0,0,W,H);x.fillStyle="#fff";
+  for(const f of fl){f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.3+.12*(f.v-.9);if(f.x<0)f.x+=W;if(f.x>W)f.x-=W;
+   const i=Math.floor(f.x/S)+1;
+   if(f.y>=H-hm[i]-1){if(hm[i]<cap[i]){const a=f.r*3;hm[i-1]+=a*.25;hm[i]+=a*.5;hm[i+1]+=a*.25}Object.assign(f,mk(false))}
+   x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill()}
+  x.globalAlpha=1;
+  for(let k=0;k<2;k++)for(let i=1;i<hm.length-1;i++){const d=hm[i]-hm[i+1];if(d>1.1){const m=(d-1.1)*.25;hm[i]-=m;hm[i+1]+=m}else if(d<-1.1){const m=(-d-1.1)*.25;hm[i]+=m;hm[i+1]-=m}}
+  const g=x.createLinearGradient(0,H-MAX,0,H);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#c4d8e9");
+  x.beginPath();x.moveTo(-S,H+2);for(let i=0;i<hm.length;i++)x.lineTo((i-1)*S,H-hm[i]);x.lineTo(W+S*3,H+2);x.closePath();
+  x.shadowColor="rgba(10,30,60,.4)";x.shadowBlur=8;x.shadowOffsetY=-1;x.fillStyle=g;x.fill();x.shadowBlur=0;x.shadowColor="transparent";
+  x.beginPath();for(let i=0;i<hm.length;i++)x[i?"lineTo":"moveTo"]((i-1)*S,H-hm[i]);x.strokeStyle="rgba(255,255,255,.95)";x.lineWidth=1.3;x.stroke();
+  requestAnimationFrame(tick)}
+ snowOn=v=>{on=v;if(v&&!run){run=true;requestAnimationFrame(tick)}if(!v)x.clearRect(0,0,W,H)};
+ addEventListener("resize",rs);rs()})();
+const MU=(function(){let ac,mg,bus,tm,next=0,st=0,on=false,vol=set.vol;
+ const f=m=>440*Math.pow(2,(m-69)/12),CH=[[57,60,64],[53,57,60],[48,55,60],[55,59,62]],PN=[0,3,5,7,10];
+ function init(){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=0;bus=ac.createGain();const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2400;const dl=ac.createDelay(1.5);dl.delayTime.value=.46;const fb=ac.createGain();fb.gain.value=.4;const wet=ac.createGain();wet.gain.value=.45;
+  bus.connect(mg);bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(mg);mg.connect(lp);lp.connect(ac.destination)}
+ function note(m,t,len,type,g,att){const o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.value=f(m);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+att);e.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(e);e.connect(bus);o.start(t);o.stop(t+len+.1)}
+ function sched(){while(next<ac.currentTime+1.5){const ch=CH[Math.floor(st/10)%4];
+  if(st%10===0)ch.forEach(m=>{note(m-12,next,9.5,"sine",.05,2.2);note(m,next+.05,9,"triangle",.012,2.5)});
+  if(Math.random()<.6){const m=69+PN[Math.floor(Math.random()*5)]+(Math.random()<.35?12:0);note(m,next,2.8,"sine",.06,.01);note(m+12,next,1.2,"sine",.012,.01)}
+  st++;next+=.8}}
+ function start(){if(!ac)init();ac.resume();on=true;st=0;next=ac.currentTime+.1;clearInterval(tm);tm=setInterval(sched,250);sched();mg.gain.cancelScheduledValues(ac.currentTime);mg.gain.setTargetAtTime(vol*.6,ac.currentTime,.8)}
+ function stop(){on=false;mg.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>{if(!on){clearInterval(tm);ac.suspend()}},1400)}
+ document.addEventListener("visibilitychange",()=>{if(ac&&on){document.hidden?ac.suspend():ac.resume()}});
+ return{start,stop,vol:v=>{vol=v;if(on&&ac)mg.gain.setTargetAtTime(v*.6,ac.currentTime,.1)},get on(){return on}}})();
+function muBtn(){const b=$("bMu");b.textContent=MU.on?"♪ Музика: вкл":"♪ Музика: викл";b.classList.toggle("pri",MU.on)}
+function muSetup(){muBtn();$("bMu").onclick=()=>{if(MU.on){MU.stop();set.music=false}else{MU.start();set.music=true}sv("set",set);muBtn()};
+ if(set.music){const go=e=>{removeEventListener("pointerdown",go,true);removeEventListener("keydown",go,true);if(set.music&&!MU.on&&!(e.target.closest&&e.target.closest("#bMu"))){MU.start();muBtn()}};addEventListener("pointerdown",go,true);addEventListener("keydown",go,true)}}
+if(matchMedia("(prefers-reduced-motion: reduce)").matches&&!ld("set",null))set.snow=false;
+idx();apply();render();detail(null);muSetup();
+</script>
+</body>
+</html>
